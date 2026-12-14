@@ -3137,3 +3137,49 @@ iframe.viewer__video {
 
 .chip-badge {
   font-family: var(--font-display);
+  color: var(--glow-cyan);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .showreel-overlay {
+    padding: 0.5rem;
+  }
+  .showreel-carousel-stage {
+    min-height: 500px;
+    padding: 1rem;
+  }
+  .stage-top-bar {
+    margin-top: 0;
+  }
+  .showreel-ring-container {
+    height: 380px;
+  }
+}
+
+.cursor-ambient-glow {
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: screen;
+  will-change: transform;
+  background: radial-gradient(circle, #00f0ff14 0%, #7000ff0a 30%, #7000ff03 50%, transparent 70%);
+  border-radius: 50%;
+  width: 500px;
+  height: 500px;
+  transition: opacity 0.3s;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+[data-theme="light"] .cursor-ambient-glow {
+  mix-blend-mode: multiply;
+  background: radial-gradient(circle, #00b4d80f 0%, #7209b708 35%, transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-ambient-glow {
+    display: none;
+  }
+}
