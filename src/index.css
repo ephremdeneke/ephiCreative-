@@ -1582,3 +1582,51 @@ main {
   display: flex;
 }
 
+@media (max-width: 768px) {
+  .colorlab-section {
+    padding: 4.5rem 0;
+  }
+  .colorlab-container {
+    padding: 0 1.25rem;
+  }
+  .colorlab-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+  .stage-hud {
+    display: none;
+  }
+  .stage-label {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.62rem;
+  }
+}
+
+/* Software Toolkit */
+.software-section {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  width: 100%;
+  padding: 4.5rem 0;
+  transition: background-color 0.35s;
+}
+
+.software-container {
+  max-width: var(--container-wide);
+  flex-direction: column;
+  gap: 2.25rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+}
+
+.software-compact-header {
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  display: flex;
