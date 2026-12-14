@@ -2620,3 +2620,50 @@ iframe.viewer__video {
   .viewer__panel--vertical {
     grid-template-columns: 1fr;
   }
+  .viewer__panel--vertical .viewer__stage {
+    justify-self: center;
+  }
+  .viewer__panel--vertical .viewer__video {
+    height: min(68vh, 580px);
+  }
+}
+
+/* Circular 3D Showreel Carousel */
+.circular-carousel {
+  --cc-fade: #000;
+  --cc-radius: 12px;
+  --cc-inner: 0.4;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.circular-carousel[data-draggable] {
+  cursor: grab;
+}
+.circular-carousel[data-dragging] {
+  cursor: grabbing;
+}
+
+.circular-carousel__view {
+  position: absolute;
+  inset: 0;
+}
+
+.circular-carousel__stage {
+  opacity: 0;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.45s;
+  display: flex;
+  position: absolute;
+  inset: 0;
+}
+
+.circular-carousel[data-ready] .circular-carousel__stage {
