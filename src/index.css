@@ -3090,3 +3090,50 @@ iframe.viewer__video {
 
 .shelf-label {
   font-family: var(--font-body);
+  letter-spacing: 0.12em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.shelf-chips {
+  scrollbar-width: thin;
+  gap: 0.55rem;
+  padding-bottom: 0.35rem;
+  display: flex;
+  overflow-x: auto;
+}
+
+.shelf-chip-btn {
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  white-space: nowrap;
+  background: #ffffff0a;
+  border: 1px solid #ffffff1f;
+  border-radius: 100px;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.75rem;
+  transition: all 0.25s;
+  display: flex;
+}
+
+.shelf-chip-btn:hover {
+  color: #fff;
+  background: #00f0ff1f;
+  border-color: #00f0ff;
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px #00f0ff59;
+}
+
+.shelf-chip-btn.has-audio-chip {
+  border-color: var(--glow-cyan);
+  color: #fff;
+  background: linear-gradient(135deg, #00f0ff40, #7000ff4d);
+  box-shadow: 0 0 16px #00f0ff80;
+}
+
+.chip-badge {
+  font-family: var(--font-display);
