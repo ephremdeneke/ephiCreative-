@@ -2056,3 +2056,50 @@ main {
 
 .experience-row {
   border-bottom: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2rem;
+  padding: 1.75rem 0.5rem;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out),
+    border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.experience-row.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.experience-row:hover {
+  background-color: #00f0ff06;
+  border-bottom-color: #00f0ff4d;
+}
+
+.experience-period {
+  font-family: "Space Mono", monospace;
+  color: var(--glow-cyan);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  padding-top: 0.2rem;
+}
+
+.experience-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.experience-role {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.experience-company {
+  font-family: var(--font-body);
+  color: var(--text-tertiary);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
