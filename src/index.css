@@ -46,3 +46,51 @@
   --space-3xl: 4rem;
   --space-4xl: 6rem;
   --space-5xl: 8rem;
+  --container-max: 1200px;
+  --container-wide: 1400px;
+  --gutter: 1.5rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --duration-fast: 0.2s;
+  --duration-base: 0.4s;
+  --duration-slow: 0.6s;
+  --duration-reveal: 0.8s;
+  --duration-hero: 1s;
+
+  --brand-premiere: #99f;
+  --brand-ae: #d291ff;
+  --brand-davinci: #ff4d4d;
+  --brand-capcut: #00e5ff;
+  --glow-electric: #7000ff;
+  --glow-cyan: #00f0ff;
+  --glow-magenta: #ff007a;
+  --glow-shadow-subtle: 0 0 20px #7000ff40;
+  --glow-shadow-strong: 0 0 35px #00f0ff73;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f8f9fa;
+  --bg-surface: #fff;
+  --bg-elevated: #f1f3f5;
+  --bg-hover: #e9ecef;
+  --text-primary: #121417;
+  --text-secondary: #4a5056;
+  --text-tertiary: #6c757d;
+  --text-accent: #000;
+  --border-subtle: #00000014;
+  --border-light: #00000026;
+  --border-hover: #0000004d;
+  --overlay-dark: #f8f9fad9;
+  --overlay-medium: #f8f9fa80;
+  --card-glass: #ffffffeb;
+  --hud-bg: #fffc;
+  --film-grain-opacity: 0.02;
+  --paper: #121417;
+  --suite: #f8f9fa;
+  --gray: #4a5056;
+  --monitor: #e9ecef;
+  --line: #00000014;
+  --line-strong: #0000002e;
+}
+
