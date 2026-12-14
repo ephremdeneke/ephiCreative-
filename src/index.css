@@ -2385,3 +2385,50 @@ main {
   color: var(--text-tertiary);
   margin: 0;
   font-size: 0.85rem;
+}
+
+.footer-credit {
+  font-family: var(--font-body);
+  color: var(--text-tertiary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 860px) {
+  .contact-section {
+    padding-top: 5rem;
+  }
+  .contact-container {
+    gap: 3rem;
+    padding: 0 1.25rem;
+  }
+  .channel-left {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .channel-label {
+    width: auto;
+  }
+  .contact-qr-section {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem;
+  }
+  .footer-inner {
+    text-align: center;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0 1.25rem;
+  }
+}
+
+/* Project Viewer Modal */
+.viewer {
+  --v-paper: #ecebe6;
+  --v-gray: #9b9b97;
+  --v-line-strong: #ecebe640;
+  z-index: 3000;
+  color: var(--v-paper);
