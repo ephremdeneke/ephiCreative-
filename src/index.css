@@ -1150,3 +1150,51 @@ main {
   line-height: 1.1;
   color: var(--text-primary);
 }
+
+.work__group-note {
+  color: var(--gray);
+  max-width: 18em;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.work__grid {
+  grid-column: 2 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 2.5rem 1.5rem;
+  display: grid;
+}
+
+.work__grid--long-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.work__grid--motion {
+  grid-auto-flow: dense;
+}
+
+.card {
+  text-align: left;
+  border-radius: var(--radius-frame);
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+  display: flex;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card__frame {
+  background: var(--monitor);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-frame);
+  display: block;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
