@@ -1678,3 +1678,51 @@ main {
 }
 
 .tool-card:hover {
+  border-color: var(--tool-color);
+  box-shadow: 0 16px 36px -8px var(--tool-glow), 0 0 20px var(--tool-glow);
+  background: var(--tool-bg);
+  transform: translateY(-5px);
+}
+
+.tool-card-top {
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.brand-logo {
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  transition: transform 0.25s, box-shadow 0.25s;
+  display: flex;
+  box-shadow: 0 4px 14px #0006;
+}
+
+.tool-card:hover .brand-logo {
+  box-shadow: 0 0 20px var(--tool-color);
+  transform: scale(1.1);
+}
+
+.brand-logo--pr {
+  background: #00005b;
+  border: 1.5px solid #99f;
+}
+.brand-logo--pr .brand-logo-text {
+  font-family: var(--font-display);
+  color: #99f;
+  letter-spacing: -0.04em;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.brand-logo--ae {
+  background: #00005b;
+  border: 1.5px solid #d291ff;
+}
+.brand-logo--ae .brand-logo-text {
+  font-family: var(--font-display);
+  color: #d291ff;
+  letter-spacing: -0.04em;
