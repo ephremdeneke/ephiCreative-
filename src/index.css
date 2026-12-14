@@ -2855,3 +2855,50 @@ iframe.viewer__video {
 @keyframes showreelFadeIn {
   0% {
     opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.showreel-modal {
+  background: #0b0b10;
+  border: 1px solid #00f0ff47;
+  border-radius: 18px;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1120px;
+  margin: auto;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 90px #000000f2, 0 0 50px #7000ff40;
+}
+
+.showreel-modal-header {
+  background: #12121ae6;
+  border-bottom: 1px solid #ffffff14;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 1.75rem;
+  display: flex;
+}
+
+.showreel-header-badge {
+  align-items: center;
+  gap: 0.65rem;
+  display: flex;
+}
+
+.badge-title {
+  font-family: var(--font-body);
+  letter-spacing: 0.14em;
+  color: var(--glow-cyan);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-live-pulse {
+  background: #00f0ff;
+  border-radius: 50%;
