@@ -2714,3 +2714,50 @@ iframe.viewer__video {
   position: absolute;
   top: 0;
   left: 0;
+  overflow: hidden;
+}
+
+.circular-carousel__photo {
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  max-width: none;
+  display: block;
+  position: absolute;
+}
+
+.circular-carousel__video {
+  pointer-events: none;
+  object-fit: cover;
+}
+
+.circular-carousel__card.has-audio .circular-carousel__frame {
+  border: 1.5px solid var(--glow-cyan);
+  box-shadow: 0 0 25px #00f0ff99, 0 0 45px #7000ff66;
+}
+
+.circular-carousel__shade,
+.circular-carousel__inner {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.circular-carousel__shade {
+  background: var(--cc-fade);
+  opacity: var(--cc-depth, 0);
+}
+
+.circular-carousel__inner {
+  opacity: var(--cc-inner);
+  background: #000;
+}
+
+.circular-carousel__caption {
+  color: inherit;
+  text-align: center;
+  pointer-events: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
