@@ -286,3 +286,51 @@ main {
   z-index: 2;
   justify-content: space-between;
   align-items: center;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  position: relative;
+}
+
+.nav-logo a {
+  cursor: pointer;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  display: flex;
+  position: relative;
+}
+
+.nav-electric-emblem {
+  width: 42px;
+  height: 42px;
+  transition: transform 0.3s var(--ease-out), filter 0.3s ease;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .nav-electric-emblem {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+.nav-logo a:hover .nav-electric-emblem {
+  filter: drop-shadow(0 0 14px #00f0ffbf);
+  transform: scale(1.1);
+}
+
+.nav-logo-text-group {
+  align-items: baseline;
+  gap: 0.35rem;
+  display: flex;
+}
+
+.nav-logo-brand {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
