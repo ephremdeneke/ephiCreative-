@@ -1246,3 +1246,51 @@ main {
   background: #f2f2f2;
   border-radius: 999px;
   align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem 0.35rem 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  display: inline-flex;
+  position: absolute;
+  bottom: 0.65rem;
+  right: 0.65rem;
+  transform: translateY(4px);
+}
+
+.card:hover .card__play,
+.card:focus-visible .card__play {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .card__play {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card__credits {
+  flex-direction: column;
+  gap: 0.2rem;
+  display: flex;
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.card__meta {
+  color: var(--gray);
+  flex-wrap: wrap;
+  gap: 0.15rem 0.7rem;
+  font-size: 0.85rem;
+  display: flex;
+}
+
+.card__meta span + span {
+  border-left: 1px solid var(--line-strong);
