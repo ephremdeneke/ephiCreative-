@@ -2009,3 +2009,50 @@ main {
   transform: translateY(25px);
 }
 
+.pillar-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pillar-card:hover {
+  border-color: #7000ff66;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px -8px #0009, 0 0 20px #7000ff33;
+}
+
+.pillar-num {
+  font-family: var(--font-display);
+  color: var(--glow-cyan);
+  text-shadow: 0 0 12px #00f0ff80;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.pillar-title {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.pillar-desc {
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.experience-block {
+  padding-top: 1rem;
+}
+
+.experience-list {
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+}
+
+.experience-row {
+  border-bottom: 1px solid var(--border-subtle);
