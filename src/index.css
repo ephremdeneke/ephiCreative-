@@ -1102,3 +1102,51 @@ main {
   border-radius: 999px;
   align-items: center;
   gap: 0.55rem;
+  min-height: 40px;
+  padding: 0 1.05rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  display: inline-flex;
+  color: var(--text-secondary);
+}
+
+.work__filter:hover {
+  border-color: var(--paper);
+  color: var(--text-primary);
+}
+
+.work__filter.is-active {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--suite);
+}
+
+.work__count {
+  opacity: 0.65;
+  font-size: 0.8125rem;
+}
+
+.work__group {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  display: grid;
+}
+
+.work__group-head {
+  top: calc(var(--nav-h) + 1.5rem);
+  border-top: 1px solid var(--line-strong);
+  grid-column: 1;
+  align-self: start;
+  padding-top: 0.9rem;
+  position: sticky;
+}
+
+.work__group-title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
