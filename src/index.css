@@ -2526,3 +2526,50 @@ iframe.viewer__video {
   font-weight: 800;
   line-height: 1.05;
 }
+
+.viewer__client {
+  color: var(--glow-cyan);
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.viewer__desc {
+  color: var(--v-gray);
+  grid-column: 1;
+  max-width: 38em;
+  line-height: 1.65;
+}
+
+.viewer__facts {
+  border-top: 1px solid var(--v-line-strong);
+  grid-area: 1 / 2 / span 3;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: start;
+  gap: 1rem 1.5rem;
+  padding-top: 0.75rem;
+  display: grid;
+}
+
+.viewer__facts dt {
+  color: var(--v-gray);
+  font-size: 0.8125rem;
+}
+
+.viewer__facts dd {
+  font-weight: 500;
+}
+
+.viewer__nav {
+  grid-column: 1;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  display: flex;
+}
+
+.btn--line {
+  border: 1px solid var(--v-line-strong);
+  color: var(--v-paper);
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
