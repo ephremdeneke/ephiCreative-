@@ -862,3 +862,51 @@ main {
   background-clip: text;
 }
 
+.hero__tagline {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  max-width: 620px;
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.hero__bio {
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  max-width: 580px;
+  margin: 0 0 2rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.hero__actions {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+}
+
+.hero__btn {
+  font-family: var(--font-body);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-out);
+  border-radius: 6px;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.8rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  position: relative;
+}
+
+.hero__btn--primary {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border: 1px solid var(--text-primary);
+}
+
