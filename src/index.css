@@ -1630,3 +1630,51 @@ main {
   align-items: flex-end;
   gap: 2rem;
   display: flex;
+  transform: translateY(20px);
+}
+
+.software-compact-header.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.compact-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 600;
+}
+
+.compact-desc {
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  max-width: 500px;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.toolkit-grid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  display: grid;
+}
+
+.tool-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out),
+    border-color 0.3s ease, background-color 0.3s ease;
+  cursor: default;
+  border-radius: 10px;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.4rem;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.tool-card:hover {
