@@ -142,3 +142,51 @@ a {
 }
 
 ul,
+ol {
+  list-style: none;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  background: 0 0;
+  border: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--container-wide);
+  padding: 0 2rem;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .wrap {
+    padding: 0 1.25rem;
+  }
+}
+
+.section {
+  padding: var(--space-5xl) 0;
+}
+
+.section-label {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--glow-cyan);
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
