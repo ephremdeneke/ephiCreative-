@@ -2573,3 +2573,50 @@ iframe.viewer__video {
   padding: 0.55rem 1.1rem;
   font-size: 0.85rem;
   font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+}
+
+.btn--line:hover {
+  border-color: var(--glow-cyan);
+  color: var(--glow-cyan);
+}
+
+.viewer__panel--vertical {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.viewer__panel--vertical .viewer__top {
+  grid-column: 1 / -1;
+}
+
+.viewer__panel--vertical .viewer__video {
+  aspect-ratio: 9 / 16;
+  width: auto;
+  height: min(76vh, 760px);
+  max-height: none;
+}
+
+.viewer__panel--vertical .viewer__info {
+  grid-template-columns: 1fr;
+  padding-top: 0;
+}
+
+.viewer__panel--vertical .viewer__facts {
+  grid-area: auto / 1;
+}
+
+@media (max-width: 860px) {
+  .viewer__info {
+    grid-template-columns: 1fr;
+  }
+  .viewer__facts {
+    grid-area: auto / 1;
+  }
+  .viewer__panel--vertical {
+    grid-template-columns: 1fr;
+  }
