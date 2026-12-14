@@ -1868,3 +1868,50 @@ main {
 
 .about-header {
   opacity: 0;
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  max-width: 900px;
+  transform: translateY(30px);
+}
+
+.about-header.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-quote-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--glow-cyan);
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out),
+    background-color 0.35s ease;
+  border-radius: 6px;
+  padding: 2.5rem 2.5rem 2.5rem 3rem;
+  transform: translateY(25px);
+  box-shadow: 0 0 25px #00f0ff0d;
+}
+
+.about-quote-box.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-quote {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+  font-size: clamp(1.25rem, 2.8vw, 1.85rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.quote-author {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-tertiary);
+  font-size: 0.85rem;
+}
+
+.about-split-grid {
