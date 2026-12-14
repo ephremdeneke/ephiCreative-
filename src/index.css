@@ -2996,3 +2996,50 @@ iframe.viewer__video {
 }
 
 .creator-online-dot {
+  background: #10b981;
+  border: 2px solid #0d0d12;
+  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.creator-text {
+  flex-direction: column;
+  gap: 0.15rem;
+  display: flex;
+}
+
+.creator-name {
+  font-family: var(--font-display);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.creator-role {
+  font-family: var(--font-body);
+  color: var(--glow-cyan);
+  font-size: 0.7rem;
+}
+
+.stage-top-bar {
+  opacity: 0;
+  justify-content: flex-end;
+  margin-top: -46px;
+  transition: opacity 0.5s;
+  display: flex;
+}
+
+.stage-top-bar.is-visible {
+  opacity: 1;
+}
+
+.carousel-instruction-pill {
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  background: #ffffff0a;
+  border: 1px solid #ffffff1a;
