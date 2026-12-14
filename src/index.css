@@ -1342,3 +1342,51 @@ main {
   }
 }
 
+/* Color Lab */
+.colorlab-section {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-subtle);
+  padding: 6.5rem 0;
+  transition: background-color 0.35s;
+  position: relative;
+  overflow: hidden;
+}
+
+.colorlab-container {
+  max-width: var(--container-wide);
+  flex-direction: column;
+  gap: 2rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+}
+
+.colorlab-header {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2.5rem;
+  display: flex;
+  transform: translateY(25px);
+}
+
+.colorlab-header.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.colorlab-header-left {
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 650px;
+  display: flex;
+}
+
+.colorlab-desc {
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
