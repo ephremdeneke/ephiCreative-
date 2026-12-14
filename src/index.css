@@ -1821,3 +1821,50 @@ main {
   .software-container {
     gap: 1.75rem;
     padding: 0 1.25rem;
+  }
+  .software-compact-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .toolkit-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .tool-card {
+    gap: 0.75rem;
+    padding: 1.15rem;
+  }
+  .tool-name {
+    font-size: 1.1rem;
+  }
+  .tool-card-spec {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .toolkit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* About Section */
+.about-section {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 8rem 0;
+}
+
+.about-container {
+  max-width: var(--container-wide);
+  flex-direction: column;
+  gap: 4rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+}
+
+.about-header {
+  opacity: 0;
