@@ -1915,3 +1915,50 @@ main {
 }
 
 .about-split-grid {
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  display: grid;
+}
+
+.column-title {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  margin: 0 0 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.about-bio-column p {
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.about-bio-column p:last-child {
+  margin-bottom: 0;
+}
+
+.focus-list {
+  flex-direction: column;
+  gap: 0.9rem;
+  display: flex;
+}
+
+.focus-item {
+  border: 1px solid var(--border-subtle);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out),
+    border-color 0.25s ease, box-shadow 0.25s ease;
+  background: #ffffff05;
+  border-radius: 6px;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  display: flex;
+  transform: translateY(15px);
+}
+
+.focus-item.is-visible {
