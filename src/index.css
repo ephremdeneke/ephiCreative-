@@ -2338,3 +2338,50 @@ main {
 }
 
 .qr-image {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  width: 140px;
+  height: 140px;
+  transition: transform 0.3s;
+}
+
+.qr-card:hover .qr-image {
+  transform: scale(1.04);
+}
+
+.qr-label {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-tertiary);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.qr-value {
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.footer {
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-primary);
+  margin-top: 6rem;
+  padding: 3rem 0;
+}
+
+.footer-inner {
+  max-width: var(--container-wide);
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+}
+
+.footer-copyright {
+  font-family: var(--font-body);
+  color: var(--text-tertiary);
+  margin: 0;
+  font-size: 0.85rem;
