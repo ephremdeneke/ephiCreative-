@@ -958,3 +958,51 @@ main {
   border-radius: 12px;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.25rem 2.5rem;
+  display: flex;
+  box-shadow: 0 8px 24px -10px #00000026;
+}
+
+.stat-item {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  display: flex;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  font-size: 0.7rem;
+}
+
+.stat-separator {
+  background-color: var(--border-subtle);
+  width: 1px;
+  height: 28px;
+}
+
+@media (max-width: 640px) {
+  .hero__stats-bar {
+    gap: 1.25rem;
+    padding: 1rem 1.5rem;
+  }
+  .stat-separator {
+    display: none;
+  }
+  .hero__hud {
+    top: 5rem;
+    left: 1rem;
+    right: 1rem;
