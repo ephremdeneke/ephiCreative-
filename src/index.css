@@ -2244,3 +2244,50 @@ main {
 .contact-channels-grid {
   border-top: 1px solid var(--border-subtle);
   flex-direction: column;
+  display: flex;
+}
+
+.channel-row {
+  border-bottom: 1px solid var(--border-subtle);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out),
+    background-color 0.25s ease;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 1.5rem;
+  display: flex;
+  transform: translateY(20px);
+}
+
+.channel-row.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.channel-row:hover {
+  background-color: #00f0ff08;
+  border-bottom-color: #00f0ff4d;
+}
+
+.channel-left {
+  align-items: baseline;
+  gap: 2.5rem;
+  display: flex;
+}
+
+.channel-label {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-tertiary);
+  width: 140px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.channel-value {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  transition: transform 0.3s var(--ease-out), color 0.3s ease, text-shadow 0.3s ease;
+  font-size: 1.25rem;
+  font-weight: 500;
