@@ -1390,3 +1390,51 @@ main {
   margin: 0;
   font-size: 1rem;
   line-height: 1.6;
+}
+
+.look-presets {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  display: flex;
+}
+
+.look-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  border-radius: 100px;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all 0.25s;
+  display: flex;
+}
+
+.look-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.look-btn.active {
+  color: #fff;
+  background: linear-gradient(135deg, #00f0ff, #7000ff);
+  border-color: #00f0ff;
+  font-weight: 600;
+  box-shadow: 0 0 16px #00f0ff66;
+}
+
+.look-dot {
+  background-color: var(--text-tertiary);
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  transition: background-color 0.2s;
+}
+
+.look-btn.active .look-dot {
+  background-color: #fff;
+  box-shadow: 0 0 6px #fff;
+}
