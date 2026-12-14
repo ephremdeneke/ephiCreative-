@@ -2432,3 +2432,50 @@ main {
   --v-line-strong: #ecebe640;
   z-index: 3000;
   color: var(--v-paper);
+  background: #070707f5;
+  backdrop-filter: blur(18px);
+  padding: clamp(1rem, 3vw, 2rem);
+  animation: 0.3s both viewer-in;
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+}
+
+@keyframes viewer-in {
+  0% {
+    opacity: 0;
+  }
+}
+
+.viewer__panel {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+}
+
+.viewer__top {
+  color: var(--v-gray);
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9375rem;
+  display: flex;
+}
+
+.viewer__close {
+  min-height: 40px;
+  color: var(--v-paper);
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.25rem;
+  font-weight: 500;
+  display: inline-flex;
+}
+
+.viewer__close:hover {
+  color: var(--glow-cyan);
+}
+
+.viewer__stage {
