@@ -2808,3 +2808,50 @@ iframe.viewer__video {
 }
 
 .circular-carousel__digits {
+  display: inline-flex;
+}
+
+.circular-carousel__digit {
+  height: 1em;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.circular-carousel__reel {
+  flex-direction: column;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+}
+
+.circular-carousel__reel > span {
+  height: 1em;
+}
+
+.circular-carousel__live {
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+}
+
+/* Showreel Overlay */
+.showreel-overlay {
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  z-index: 2500;
+  background-color: #040407f0;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  animation: 0.35s cubic-bezier(0.16, 1, 0.3, 1) showreelFadeIn;
+  display: flex;
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+}
+
+@keyframes showreelFadeIn {
+  0% {
+    opacity: 0;
