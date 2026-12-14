@@ -1198,3 +1198,51 @@ main {
   transition: border-color 0.25s, box-shadow 0.25s;
 }
 
+.card:hover .card__frame {
+  border-color: #00f0ff66;
+  box-shadow: 0 12px 30px -10px #00000099, 0 0 18px #00f0ff26;
+}
+
+.card__frame--vertical {
+  aspect-ratio: 9 / 16;
+}
+
+.card__frame--landscape {
+  aspect-ratio: 16 / 9;
+}
+
+.card__preview {
+  pointer-events: none;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.card:hover .card__preview {
+  transform: scale(1.04);
+}
+
+.card__chip {
+  color: #f2f2f2;
+  letter-spacing: 0.02em;
+  background: #0000009e;
+  border-radius: 4px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.65rem;
+  backdrop-filter: blur(6px);
+}
+
+.card__play {
+  color: #000;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s var(--ease-out);
+  background: #f2f2f2;
+  border-radius: 999px;
+  align-items: center;
