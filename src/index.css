@@ -2902,3 +2902,50 @@ iframe.viewer__video {
 .badge-live-pulse {
   background: #00f0ff;
   border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  animation: 1.4s ease-in-out infinite recBlink;
+  box-shadow: 0 0 10px #00f0ff;
+}
+
+.showreel-header-controls {
+  align-items: center;
+  gap: 0.85rem;
+  display: flex;
+}
+
+.sound-indicator-btn {
+  border: 1px solid var(--glow-cyan);
+  color: #fff;
+  font-family: var(--font-body);
+  background: #00f0ff26;
+  border-radius: 100px;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.75rem;
+  transition: all 0.2s;
+  display: flex;
+  box-shadow: 0 0 14px #00f0ff66;
+}
+
+.showreel-close-btn {
+  color: #fff;
+  background: #ffffff0f;
+  border: 1px solid #ffffff26;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 36px;
+  transition: all 0.25s;
+  display: flex;
+}
+
+.showreel-close-btn:hover {
+  background: #fff3;
+  border-color: #00f0ff;
+  transform: rotate(90deg) scale(1.05);
+}
+
+.showreel-carousel-stage {
