@@ -574,3 +574,51 @@ main {
   transition: transform 10s ease-out;
   position: absolute;
   inset: 0;
+  transform: scale(1.05);
+}
+
+.hero--loaded .hero__banner-video {
+  transform: scale(1);
+}
+
+.hero__banner-overlay {
+  background: linear-gradient(
+    to bottom,
+    #0a0a0a66 0%,
+    #0a0a0a33 40%,
+    #0a0a0ad9 85%,
+    var(--bg-primary) 100%
+  );
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.hero__hud {
+  z-index: 10;
+  pointer-events: none;
+  color: #ffffffa6;
+  letter-spacing: 0.12em;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Space Mono", "Courier New", monospace;
+  font-size: 0.72rem;
+  display: flex;
+  position: absolute;
+  top: 6rem;
+  left: 2rem;
+  right: 2rem;
+}
+
+.hud-pill {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  background: #0009;
+  border: 1px solid #ffffff1a;
+  border-radius: 4px;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  display: flex;
+}
+
