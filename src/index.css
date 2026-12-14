@@ -2667,3 +2667,50 @@ iframe.viewer__video {
 }
 
 .circular-carousel[data-ready] .circular-carousel__stage {
+  opacity: 1;
+}
+
+.circular-carousel__camera,
+.circular-carousel__ring,
+.circular-carousel__card {
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.circular-carousel__camera {
+  position: relative;
+}
+
+.circular-carousel__ring,
+.circular-carousel__card {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.circular-carousel__tile {
+  backface-visibility: hidden;
+  border: none;
+  outline: none;
+  position: absolute;
+}
+
+.circular-carousel__card {
+  border-radius: var(--cc-radius);
+  border: 1px solid #00f0ff40;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  box-shadow: 0 8px 24px #0009;
+}
+
+.circular-carousel__card:hover {
+  border-color: var(--glow-cyan);
+  box-shadow: 0 0 20px #00f0ff73, 0 0 35px #7000ff59;
+}
+
+.circular-carousel__frame {
+  border: none;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
