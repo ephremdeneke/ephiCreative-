@@ -910,3 +910,51 @@ main {
   border: 1px solid var(--text-primary);
 }
 
+.hero__btn--primary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px #ffffff33;
+}
+
+.hero__btn--glow {
+  color: #fff;
+  border: 1px solid var(--glow-cyan);
+  text-shadow: 0 0 10px #00f0ff99;
+  background: linear-gradient(135deg, #7000ff66, #00f0ff40);
+  box-shadow: 0 0 20px #00f0ff59, inset 0 0 15px #7000ff4d;
+}
+
+.hero__btn--glow:hover {
+  border-color: #fff;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 35px #00f0ff99, 0 0 25px #7000ff80, inset 0 0 20px #00f0ff66;
+}
+
+.btn-glow-pulse {
+  border: 1px solid var(--glow-cyan);
+  opacity: 0.6;
+  pointer-events: none;
+  border-radius: 6px;
+  animation: 2s ease-in-out infinite glowPulse;
+  position: absolute;
+  inset: -1px;
+}
+
+@keyframes glowPulse {
+  0%,
+  to {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+.hero__stats-bar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
