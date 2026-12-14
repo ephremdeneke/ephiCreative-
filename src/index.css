@@ -1006,3 +1006,51 @@ main {
     top: 5rem;
     left: 1rem;
     right: 1rem;
+  }
+}
+
+/* Marquee */
+.marquee-wrapper {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  -webkit-user-select: none;
+  user-select: none;
+  width: 100%;
+  padding: 1.1rem 0;
+  transition: background-color 0.35s;
+  position: relative;
+  overflow: hidden;
+}
+
+.marquee-wrapper::before,
+.marquee-wrapper::after {
+  content: "";
+  z-index: 2;
+  pointer-events: none;
+  width: 80px;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.marquee-wrapper::before {
+  background: linear-gradient(to right, var(--bg-surface), transparent);
+  left: 0;
+}
+
+.marquee-wrapper::after {
+  background: linear-gradient(to left, var(--bg-surface), transparent);
+  right: 0;
+}
+
+.marquee-track {
+  width: max-content;
+  animation: 35s linear infinite marqueeScroll;
+  display: flex;
+}
+
+.marquee-item {
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1.25rem;
