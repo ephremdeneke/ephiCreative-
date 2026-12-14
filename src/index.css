@@ -1534,3 +1534,51 @@ main {
   border: 2px solid #00f0ff;
   border-radius: 50%;
   justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  transition: transform 0.15s, box-shadow 0.2s;
+  display: flex;
+  box-shadow: 0 0 20px #00f0ff99, 0 4px 18px #000c;
+}
+
+.slider-handle:hover,
+.comparison-stage:active .slider-handle {
+  transform: scale(1.15);
+  box-shadow: 0 0 30px #00f0ffe6, 0 0 15px #7000ffb3;
+}
+
+.stage-hud {
+  z-index: 10;
+  pointer-events: none;
+  gap: 0.6rem;
+  display: flex;
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+}
+
+.hud-pill-mini {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.08em;
+  color: #ffffffd9;
+  background: #0a0a0ab3;
+  border: 1px solid #ffffff1f;
+  border-radius: 4px;
+  padding: 0.3rem 0.65rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+}
+
+.colorlab-footer-bar {
+  font-family: var(--font-body);
+  color: var(--text-tertiary);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  display: flex;
+}
+
