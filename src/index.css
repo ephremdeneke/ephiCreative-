@@ -1774,3 +1774,50 @@ main {
   gap: 0.5rem;
   font-size: 0.78rem;
   line-height: 1.35;
+  display: flex;
+}
+
+.spec-bullet {
+  background-color: var(--tool-color);
+  border-radius: 50%;
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+}
+
+.tool-micro-skills {
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  display: flex;
+}
+
+.micro-tag {
+  font-family: var(--font-body);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-tertiary);
+  background: #ffffff0a;
+  border-radius: 4px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.7rem;
+  transition: all 0.2s;
+}
+
+.tool-card:hover .micro-tag {
+  color: var(--text-secondary);
+  border-color: #ffffff1f;
+}
+
+@media (max-width: 1024px) {
+  .toolkit-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .software-section {
+    padding: 3.5rem 0;
+  }
+  .software-container {
+    gap: 1.75rem;
+    padding: 0 1.25rem;
