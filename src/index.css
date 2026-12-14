@@ -1294,3 +1294,51 @@ main {
 
 .card__meta span + span {
   border-left: 1px solid var(--line-strong);
+  padding-left: 0.7rem;
+}
+
+@media (max-width: 1100px) {
+  .work__group {
+    grid-template-columns: 1fr;
+  }
+  .work__group-head {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    display: flex;
+    position: static;
+  }
+  .work__group-note {
+    max-width: none;
+    margin-top: 0;
+  }
+  .work__grid {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .work__grid--short-form {
+    scroll-snap-type: x mandatory;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+    grid-template-columns: none;
+    grid-auto-columns: 72%;
+    grid-auto-flow: column;
+    overflow-x: auto;
+  }
+  .work__grid--short-form::-webkit-scrollbar {
+    display: none;
+  }
+  .work__grid--short-form .card {
+    scroll-snap-align: start;
+  }
+  .work__grid--motion,
+  .work__grid--long-form {
+    grid-template-columns: 1fr;
+  }
+}
+
