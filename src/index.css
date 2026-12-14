@@ -1054,3 +1054,51 @@ main {
   flex-shrink: 0;
   align-items: center;
   gap: 1.25rem;
+  padding: 0 1.5rem;
+  display: flex;
+}
+
+.marquee-dot {
+  background-color: var(--glow-cyan);
+  width: 5px;
+  height: 5px;
+  box-shadow: 0 0 8px var(--glow-cyan);
+  border-radius: 50%;
+}
+
+.marquee-text {
+  font-family: var(--font-display);
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.marquee-item:hover .marquee-text {
+  color: var(--text-primary);
+  text-shadow: 0 0 12px #00f0ffb3;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate(0);
+  }
+  to {
+    transform: translate(-50%);
+  }
+}
+
+/* Work Showcase */
+.work__filters {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  display: flex;
+}
+
+.work__filter {
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  align-items: center;
+  gap: 0.55rem;
