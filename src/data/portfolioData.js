@@ -12,7 +12,7 @@ export const profile = {
   bio: 'Specializing in high-retention short-form reels, cinematic commercial edits, and rhythm-driven motion design for creators and global brands.',
   bannerImage: '/images/showreel-hero.jpg',
   bannerVideoUrl: '/videos/main.mp4', // Looping hero background video
-  avatarUrl: '/images/youtube-doc.jpg', // Replace with your headshot e.g. '/images/profile.jpg'
+  avatarUrl: './videos/Logo.png',
   showreel: {
     id: 'showreel',
     title: 'Ephrem Deneke — Official Showreel 2026',

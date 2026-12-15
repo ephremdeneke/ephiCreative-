@@ -44,7 +44,7 @@ export default function Navbar({ theme, toggleTheme }) {
           <a href="#" onClick={(e) => scrollTo(e, 'top')} className="nav-logo-link">
             <div className="nav-electric-emblem" aria-hidden="true">
               <img
-                src="/logo.svg"
+                src="./videos/Logo.png"
                 alt=""
                 style={{
                   width: '100%',
