@@ -1,62 +1,100 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { profile, projects } from '../data/portfolioData'
 
+function RingVideo({ src, shouldPlay, unmuted }) {
+  const videoRef = useRef(null)
+
+  useEffect(() => {
+    const vid = videoRef.current
+    if (!vid) return
+    if (shouldPlay) {
+      vid.play().catch(() => {})
+    } else {
+      vid.pause()
+    }
+  }, [shouldPlay])
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      loop
+      muted={!unmuted}
+      playsInline
+      preload={shouldPlay ? 'auto' : 'metadata'}
+      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+    />
+  )
+}
+
 export default function ShowreelModal({ isOpen, onClose, onOpenProject }) {
-  const [activeIndex, setActiveIndex] = useState(0)
   const [unmutedIndex, setUnmutedIndex] = useState(null)
   const [angle, setAngle] = useState(0)
   const [dragging, setDragging] = useState(false)
+  const closeRef = useRef(null)
   const dragRef = useRef({ active: false, startX: 0, startAngle: 0, moved: false })
 
   const items = projects
-  const step = 360 / Math.max(1, items.length)
+  const count = items.length
+  const step = 360 / Math.max(1, count)
+  const activeIndex = count > 0 ? ((Math.round(-angle / step) % count) + count) % count : 0
+
+  const focusIndex = useCallback(
+    (idx) => {
+      const targetAngle = -idx * step
+      setAngle((prev) => {
+        const turns = Math.round((prev - targetAngle) / 360)
+        return targetAngle + turns * 360
+      })
+    },
+    [step],
+  )
 
   useEffect(() => {
     if (!isOpen) return
+    const prevActive = document.activeElement
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowRight') focusIndex((activeIndex + 1) % items.length)
-      if (e.key === 'ArrowLeft') focusIndex((activeIndex - 1 + items.length) % items.length)
-    }
-    window.addEventListener('keydown', onKey)
+    closeRef.current?.focus()
     return () => {
       document.body.style.overflow = prevOverflow
-      window.removeEventListener('keydown', onKey)
+      prevActive?.focus?.()
     }
-  })
+  }, [isOpen])
 
-  // Gentle auto-rotation when idle
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        onClose()
+      } else if (e.key === 'ArrowRight') {
+        focusIndex((activeIndex + 1) % count)
+      } else if (e.key === 'ArrowLeft') {
+        focusIndex((activeIndex - 1 + count) % count)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen, onClose, focusIndex, activeIndex, count])
+
+  // Gentle auto-rotation when idle (paused when reduced motion is preferred)
   useEffect(() => {
     if (!isOpen || dragging || unmutedIndex !== null) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
     let rafId
     let last = performance.now()
     const tick = (now) => {
       const dt = (now - last) / 1000
       last = now
-      setAngle((prev) => {
-        const next = prev - dt * 9
-        const idx = ((Math.round(-next / step) % items.length) + items.length) % items.length
-        setActiveIndex(idx)
-        return next
-      })
+      setAngle((prev) => prev - dt * 9)
       rafId = requestAnimationFrame(tick)
     }
     rafId = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(rafId)
-  }, [isOpen, dragging, unmutedIndex, step, items.length])
+  }, [isOpen, dragging, unmutedIndex])
 
-  if (!isOpen) return null
-
-  const focusIndex = (idx) => {
-    setActiveIndex(idx)
-    const targetAngle = -idx * step
-    setAngle((prev) => {
-      const turns = Math.round((prev - targetAngle) / 360)
-      return targetAngle + turns * 360
-    })
-  }
+  if (!isOpen || count === 0) return null
 
   const handleChipClick = (idx) => {
     focusIndex(idx)
@@ -65,15 +103,28 @@ export default function ShowreelModal({ isOpen, onClose, onOpenProject }) {
 
   const activeItem = items[activeIndex] || items[0]
   const unmutedTitle = unmutedIndex !== null ? items[unmutedIndex]?.title : null
-  const radius = Math.max(290, items.length * 44)
+  const radius = Math.max(290, count * 44)
+
+  const circularDistance = (idx) => {
+    const diff = Math.abs(idx - activeIndex)
+    return Math.min(diff, count - diff)
+  }
 
   return (
-    <div className="showreel-overlay" onClick={onClose} role="dialog" aria-modal="true">
+    <div
+      className="showreel-overlay"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="showreel-modal-title"
+    >
       <div className="showreel-modal" onClick={(e) => e.stopPropagation()}>
         <div className="showreel-modal-header">
           <div className="showreel-header-badge">
             <span className="badge-live-pulse" />
-            <span className="badge-title">2026 SHOWREEL · CIRCULAR VIDEO RING</span>
+            <span id="showreel-modal-title" className="badge-title">
+              2026 SHOWREEL · CIRCULAR VIDEO RING
+            </span>
           </div>
 
           <div className="showreel-header-controls">
@@ -90,6 +141,7 @@ export default function ShowreelModal({ isOpen, onClose, onOpenProject }) {
               </button>
             )}
             <button
+              ref={closeRef}
               type="button"
               className="showreel-close-btn"
               onClick={onClose}
@@ -128,7 +180,7 @@ export default function ShowreelModal({ isOpen, onClose, onOpenProject }) {
             <span className="carousel-instruction-pill">
               <span className="instruction-icon">✦</span>
               <span>
-                Drag to spin 3D ring · Click a card to inspect or unmute audio
+                Drag to spin 3D ring · Click a card to unmute or open the front card
               </span>
             </span>
           </div>
@@ -149,11 +201,7 @@ export default function ShowreelModal({ isOpen, onClose, onOpenProject }) {
               if (!dragRef.current.active) return
               const dx = e.clientX - dragRef.current.startX
               if (Math.abs(dx) > 4) dragRef.current.moved = true
-              const next = dragRef.current.startAngle + dx * 0.28
-              setAngle(next)
-              const idx =
-                ((Math.round(-next / step) % items.length) + items.length) % items.length
-              setActiveIndex(idx)
+              setAngle(dragRef.current.startAngle + dx * 0.28)
             }}
             onPointerUp={() => {
               dragRef.current.active = false
@@ -180,6 +228,7 @@ export default function ShowreelModal({ isOpen, onClose, onOpenProject }) {
               {items.map((item, idx) => {
                 const itemAngle = idx * step
                 const isSelected = unmutedIndex === idx
+                const isNearFront = circularDistance(idx) <= 1 || isSelected
                 return (
                   <div
                     key={item.id}
@@ -211,13 +260,10 @@ export default function ShowreelModal({ isOpen, onClose, onOpenProject }) {
                     }}
                   >
                     {item.videoUrl ? (
-                      <video
+                      <RingVideo
                         src={item.videoUrl}
-                        autoPlay
-                        loop
-                        muted={!isSelected}
-                        playsInline
-                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                        shouldPlay={isNearFront}
+                        unmuted={isSelected}
                       />
                     ) : (
                       <div style={{ width: '100%', height: '100%', background: '#0d0d12' }} />
@@ -275,15 +321,27 @@ export default function ShowreelModal({ isOpen, onClose, onOpenProject }) {
               <span className="circular-carousel__count">
                 <span>{String(activeIndex + 1).padStart(2, '0')}</span>
                 <span className="circular-carousel__slash">/</span>
-                <span>{String(items.length).padStart(2, '0')}</span>
+                <span>{String(count).padStart(2, '0')}</span>
               </span>
             </div>
           </div>
 
           <div className="showreel-cuts-shelf is-visible">
-            <span className="shelf-label">
-              ALL PORTFOLIO CUTS (CLICK TO FOCUS OR OPEN FULL PLAYER):
-            </span>
+            <div className="shelf-header-row">
+              <span className="shelf-label">
+                ALL PORTFOLIO CUTS (CLICK TO FOCUS &amp; LISTEN):
+              </span>
+              <button
+                type="button"
+                className="shelf-open-btn"
+                onClick={() => {
+                  onClose()
+                  onOpenProject(activeItem.id)
+                }}
+              >
+                Open Full Player ↗
+              </button>
+            </div>
             <div className="shelf-chips">
               {items.map((item, idx) => (
                 <button
@@ -292,7 +350,7 @@ export default function ShowreelModal({ isOpen, onClose, onOpenProject }) {
                   className={`shelf-chip-btn ${unmutedIndex === idx ? 'has-audio-chip' : ''}`}
                   onClick={() => handleChipClick(idx)}
                 >
-                  <span className="chip-badge">0{idx + 1}</span>
+                  <span className="chip-badge">{String(idx + 1).padStart(2, '0')}</span>
                   <span className="chip-name">{item.title}</span>
                   {unmutedIndex === idx && <span className="chip-speaker">🔊</span>}
                 </button>

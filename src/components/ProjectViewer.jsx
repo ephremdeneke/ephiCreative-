@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 
 export default function ProjectViewer({ projects, projectId, onNavigate, onClose }) {
   const closeRef = useRef(null)
@@ -7,10 +7,14 @@ export default function ProjectViewer({ projects, projectId, onNavigate, onClose
   const project = projects[index]
   const total = projects.length
 
-  const step = (delta) => {
-    const next = projects[(index + delta + total) % total]
-    if (next) onNavigate(next.id)
-  }
+  const step = useCallback(
+    (delta) => {
+      if (index < 0 || total === 0) return
+      const next = projects[(index + delta + total) % total]
+      if (next) onNavigate(next.id)
+    },
+    [index, total, projects, onNavigate],
+  )
 
   useEffect(() => {
     const prevActive = document.activeElement
@@ -35,7 +39,7 @@ export default function ProjectViewer({ projects, projectId, onNavigate, onClose
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  })
+  }, [onClose, step])
 
   if (!project) return null
 

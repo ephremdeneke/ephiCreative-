@@ -12,7 +12,7 @@ export const profile = {
   bio: 'Specializing in high-retention short-form reels, cinematic commercial edits, and rhythm-driven motion design for creators and global brands.',
   bannerImage: '/images/showreel-hero.jpg',
   bannerVideoUrl: '/videos/main.mp4', // Looping hero background video
-  avatarUrl: './videos/Logo.png',
+  avatarUrl: '/images/logo.png',
   showreel: {
     id: 'showreel',
     title: 'Ephrem Deneke — Official Showreel 2026',
@@ -79,7 +79,7 @@ export const projects = [
     description:
       'A presenter-led commercial cut for vertical feeds. A fast opening hook, speed ramps on the transitions, layered sound design and a custom grade keep it moving for the full thirty seconds.',
     tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve'],
-    videoUrl: '/videos/client2%20final.mp4',
+    videoUrl: '/videos/client2-final.mp4',
   },
   {
     id: 'sf-2',
@@ -121,7 +121,7 @@ export const projects = [
     description:
       'A vertical clinic promo built around a clear before-and-after reveal. Clean captions, a warm trust-building grade, and steady pacing keep the procedure approachable and easy to follow.',
     tools: ['Premiere Pro', 'DaVinci Resolve'],
-    videoUrl: '/videos/hair%20transplant.mp4',
+    videoUrl: '/videos/hair-transplant.mp4',
   },
   {
     id: 'mg-1',
@@ -149,7 +149,7 @@ export const projects = [
     description:
       'A neon-outline title lit by a moving volumetric light source, with glow and easing tuned to a seamless five-second loop.',
     tools: ['After Effects'],
-    videoUrl: '/videos/Light%20text%20animation.mp4',
+    videoUrl: '/videos/light-text-animation.mp4',
   },
   {
     id: 'mg-3',
@@ -163,7 +163,7 @@ export const projects = [
     description:
       'A crisp three-second channel intro. Concentric rings pulse outward from the center and resolve cleanly on the mark in a single beat.',
     tools: ['After Effects', 'Premiere Pro'],
-    videoUrl: '/videos/Youtube%20log.mp4',
+    videoUrl: '/videos/youtube-log.mp4',
   },
 ]
 

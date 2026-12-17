@@ -55,7 +55,10 @@ function ProjectCard({ project, onOpen }) {
             preload="metadata"
             aria-hidden="true"
             onPlaying={() => setPlaying(true)}
-            onTimeUpdate={(e) => setElapsed(e.currentTarget.currentTime)}
+            onTimeUpdate={(e) => {
+              const sec = Math.floor(e.currentTarget.currentTime || 0)
+              setElapsed((prev) => (prev === sec ? prev : sec))
+            }}
           />
         )}
         <span className="card__chip tabular" aria-hidden="true">

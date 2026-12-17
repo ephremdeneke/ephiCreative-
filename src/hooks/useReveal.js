@@ -41,6 +41,7 @@ export function useStaggerReveal(count, options = {}) {
   useEffect(() => {
     if (prefersReducedMotion()) return
     const observers = []
+    const timers = []
     const staggerDelay = options.staggerDelay || 100
 
     refs.current.forEach((el, index) => {
@@ -48,9 +49,10 @@ export function useStaggerReveal(count, options = {}) {
       const observer = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting) {
-            setTimeout(() => {
+            const timerId = setTimeout(() => {
               setVisibleSet((prev) => new Set([...prev, index]))
             }, index * staggerDelay)
+            timers.push(timerId)
             observer.unobserve(el)
           }
         },
@@ -63,7 +65,10 @@ export function useStaggerReveal(count, options = {}) {
       observers.push(observer)
     })
 
-    return () => observers.forEach((obs) => obs.disconnect())
+    return () => {
+      observers.forEach((obs) => obs.disconnect())
+      timers.forEach((id) => clearTimeout(id))
+    }
   }, [count, options.staggerDelay, options.threshold, options.rootMargin])
 
   const setRef = (index) => (el) => {

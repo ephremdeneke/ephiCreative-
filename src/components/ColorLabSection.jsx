@@ -14,6 +14,7 @@ export default function ColorLabSection() {
   const updatePosition = useCallback((clientX) => {
     if (!stageRef.current) return
     const rect = stageRef.current.getBoundingClientRect()
+    if (!rect.width) return
     const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100))
     setSplitPos(pct)
   }, [])
@@ -31,6 +32,23 @@ export default function ColorLabSection() {
     }
   }, [dragging, updatePosition])
 
+  const handleKeyDown = (e) => {
+    const step = e.shiftKey ? 1 : 5
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      setSplitPos((prev) => Math.max(0, prev - step))
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      setSplitPos((prev) => Math.min(100, prev + step))
+    } else if (e.key === 'Home') {
+      e.preventDefault()
+      setSplitPos(0)
+    } else if (e.key === 'End') {
+      e.preventDefault()
+      setSplitPos(100)
+    }
+  }
+
   return (
     <section id="grade-studio" className="colorlab-section">
       <div className="colorlab-container">
@@ -47,12 +65,13 @@ export default function ColorLabSection() {
             </p>
           </div>
 
-          <div className="look-presets">
+          <div className="look-presets" role="group" aria-label="Color grading look presets">
             {colorLooks.map((look) => (
               <button
                 key={look.id}
                 type="button"
                 className={`look-btn ${activeLookId === look.id ? 'active' : ''}`}
+                aria-pressed={activeLookId === look.id}
                 onClick={() => setActiveLookId(look.id)}
               >
                 <span className="look-dot" />
@@ -65,9 +84,22 @@ export default function ColorLabSection() {
         <div
           ref={stageRef}
           className="comparison-stage"
+          role="slider"
+          tabIndex={0}
+          aria-label="Color grading before and after comparison"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(splitPos)}
+          aria-valuetext={`${Math.round(splitPos)}% RAW log, ${100 - Math.round(splitPos)}% graded`}
+          onKeyDown={handleKeyDown}
           onMouseDown={(e) => {
             setDragging(true)
             updatePosition(e.clientX)
+          }}
+          onTouchStart={(e) => {
+            if (e.touches && e.touches[0]) {
+              updatePosition(e.touches[0].clientX)
+            }
           }}
           onTouchMove={(e) => {
             if (e.touches && e.touches[0]) {
@@ -145,7 +177,7 @@ export default function ColorLabSection() {
 
         <div className="colorlab-footer-bar">
           <span className="hint-text">
-            ← Drag or tap anywhere on the viewport to reveal color pass →
+            ← Drag, tap, or use arrow keys to reveal color pass →
           </span>
           <span className="specs-text">
             Full 10-Bit 4:2:2 Workflow · DaVinci Resolve Studio Finishing

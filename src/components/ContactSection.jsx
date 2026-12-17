@@ -1,20 +1,63 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import QRCode from 'qrcode'
 import { contactData } from '../data/portfolioData'
 import { useReveal, useStaggerReveal } from '../hooks/useReveal'
 
+function LocalQrCode({ value, alt }) {
+  const [src, setSrc] = useState('')
+
+  useEffect(() => {
+    let cancelled = false
+    QRCode.toDataURL(value, {
+      width: 180,
+      margin: 2,
+      color: {
+        dark: '#e8e8e8',
+        light: '#1a1a1a',
+      },
+    })
+      .then((url) => {
+        if (!cancelled) setSrc(url)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [value])
+
+  if (!src) {
+    return <div className="qr-image" aria-hidden="true" />
+  }
+
+  return <img src={src} alt={alt} className="qr-image" width={140} height={140} />
+}
+
 export default function ContactSection() {
-  const [copied, setCopied] = useState(false)
+  const [copyStatus, setCopyStatus] = useState('idle') // 'idle' | 'copied' | 'failed'
+  const copyTimerRef = useRef(null)
   const [headerRef, headerVisible] = useReveal({ threshold: 0.2 })
   const { setRef: setChannelRef, isVisible: isChannelVisible } = useStaggerReveal(
     contactData.channels.length,
     { threshold: 0.1, staggerDelay: 80 },
   )
 
-  const handleCopy = (e) => {
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    }
+  }, [])
+
+  const handleCopy = async (e) => {
     e.preventDefault()
-    navigator.clipboard?.writeText(contactData.email).catch(() => {})
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2500)
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable')
+      await navigator.clipboard.writeText(contactData.email)
+      setCopyStatus('copied')
+    } catch {
+      setCopyStatus('failed')
+    }
+    copyTimerRef.current = setTimeout(() => setCopyStatus('idle'), 2500)
   }
 
   return (
@@ -48,7 +91,11 @@ export default function ContactSection() {
             </a>
 
             <button type="button" className="contact-copy-btn" onClick={handleCopy}>
-              {copied ? '✓ Email Copied' : 'Copy Email Address'}
+              {copyStatus === 'copied'
+                ? '✓ Email Copied'
+                : copyStatus === 'failed'
+                  ? contactData.email
+                  : 'Copy Email Address'}
             </button>
           </div>
         </div>
@@ -88,13 +135,7 @@ export default function ContactSection() {
         <div className="contact-qr-section">
           {contactData.qrCards.map((qr) => (
             <div className="qr-card" key={qr.label}>
-              <img
-                src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(
-                  qr.qrData,
-                )}&color=e8e8e8&bgcolor=1a1a1a`}
-                alt={`${qr.label} QR Code`}
-                className="qr-image"
-              />
+              <LocalQrCode value={qr.qrData} alt={`${qr.label} QR Code`} />
               <span className="qr-label">{qr.label}</span>
               <span className="qr-value">{qr.value}</span>
             </div>

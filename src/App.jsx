@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Marquee from './components/Marquee'
@@ -12,17 +12,22 @@ import ShowreelModal from './components/ShowreelModal'
 import { projects } from './data/portfolioData'
 
 function CursorAmbientGlow() {
-  const [pos, setPos] = useState({ x: -250, y: -250 })
-  const [visible, setVisible] = useState(false)
+  const glowRef = useRef(null)
 
   useEffect(() => {
     if (window.matchMedia('(pointer: coarse)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const el = glowRef.current
+    if (!el) return
 
     const onMove = (e) => {
-      setPos({ x: e.clientX, y: e.clientY })
-      if (!visible) setVisible(true)
+      el.style.transform = `translate3d(${e.clientX - 250}px, ${e.clientY - 250}px, 0)`
+      el.style.opacity = '1'
     }
-    const onLeave = () => setVisible(false)
+    const onLeave = () => {
+      el.style.opacity = '0'
+    }
 
     window.addEventListener('mousemove', onMove, { passive: true })
     document.addEventListener('mouseleave', onLeave)
@@ -30,14 +35,13 @@ function CursorAmbientGlow() {
       window.removeEventListener('mousemove', onMove)
       document.removeEventListener('mouseleave', onLeave)
     }
-  }, [visible])
-
-  if (!visible) return null
+  }, [])
 
   return (
     <div
+      ref={glowRef}
       className="cursor-ambient-glow"
-      style={{ transform: `translate3d(${pos.x - 250}px, ${pos.y - 250}px, 0)` }}
+      style={{ opacity: 0, transform: 'translate3d(-250px, -250px, 0)' }}
       aria-hidden="true"
     />
   )

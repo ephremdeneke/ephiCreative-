@@ -13,8 +13,14 @@ export default function Navbar({ theme, toggleTheme }) {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : ''
+    if (!mobileOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
     return () => {
       document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
     }
   }, [mobileOpen])
 
@@ -44,7 +50,7 @@ export default function Navbar({ theme, toggleTheme }) {
           <a href="#" onClick={(e) => scrollTo(e, 'top')} className="nav-logo-link">
             <div className="nav-electric-emblem" aria-hidden="true">
               <img
-                src="./videos/Logo.png"
+                src={profile.avatarUrl}
                 alt=""
                 style={{
                   width: '100%',
@@ -126,7 +132,9 @@ export default function Navbar({ theme, toggleTheme }) {
             type="button"
             className={`nav-mobile-toggle ${mobileOpen ? 'open' : ''}`}
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle menu"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
           >
             <span className="line" />
             <span className="line" />
@@ -135,7 +143,12 @@ export default function Navbar({ theme, toggleTheme }) {
         </div>
       </nav>
 
-      <div className={`nav-mobile-menu ${mobileOpen ? 'open' : ''}`}>
+      <div
+        id="mobile-nav-menu"
+        className={`nav-mobile-menu ${mobileOpen ? 'open' : ''}`}
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
+      >
         <div className="mobile-links">
           {navItems.map((item) => (
             <a key={item.id} href={`#${item.id}`} onClick={(e) => scrollTo(e, item.id)}>
