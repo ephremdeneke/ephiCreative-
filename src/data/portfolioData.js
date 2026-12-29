@@ -24,7 +24,7 @@ export const profile = {
     client: 'Global Clients & Creators',
     tools: ['Premiere Pro', 'DaVinci Resolve', 'After Effects'],
     videoUrl: '/videos/main.mp4',
-    youtubeId: '', // Optional: YouTube video ID e.g. 'dQw4w9WgXcQ'
+    youtubeId: 'rIFSKrVK4JI',
   },
   stats: [
     { number: '18M+', label: 'Views Edited' },
@@ -164,6 +164,20 @@ export const projects = [
       'A crisp three-second channel intro. Concentric rings pulse outward from the center and resolve cleanly on the mark in a single beat.',
     tools: ['After Effects', 'Premiere Pro'],
     videoUrl: '/videos/youtube-log.mp4',
+  },
+  {
+    id: 'yt-1',
+    title: 'Negus Consultants website intro',
+    client: 'Negus Consultants',
+    type: 'Website intro',
+    category: 'motion',
+    formatType: 'landscape',
+    aspect: '16:9',
+    duration: '2:47',
+    description:
+      'A website intro film for Negus Consultants, shaped through storytelling, rhythm, sound design and color grading.',
+    tools: ['Premiere Pro', 'After Effects', 'CapCut'],
+    youtubeId: 'rIFSKrVK4JI',
   },
 ]
 

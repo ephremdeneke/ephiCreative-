@@ -265,6 +265,12 @@ export default function ShowreelModal({ isOpen, onClose, onOpenProject }) {
                         shouldPlay={isNearFront}
                         unmuted={isSelected}
                       />
+                    ) : item.youtubeId ? (
+                      <img
+                        src={`https://i.ytimg.com/vi/${item.youtubeId}/hqdefault.jpg`}
+                        alt=""
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      />
                     ) : (
                       <div style={{ width: '100%', height: '100%', background: '#0d0d12' }} />
                     )}

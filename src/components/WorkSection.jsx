@@ -44,6 +44,14 @@ function ProjectCard({ project, onOpen }) {
       aria-label={`${project.title}, ${project.type}, ${project.duration}. Play video`}
     >
       <span className={`card__frame card__frame--${project.formatType}`}>
+        {project.youtubeId && (
+          <img
+            className="card__preview card__thumbnail"
+            src={`https://i.ytimg.com/vi/${project.youtubeId}/hqdefault.jpg`}
+            alt=""
+            loading="lazy"
+          />
+        )}
         {project.videoUrl && (
           <video
             ref={videoRef}
